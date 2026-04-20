@@ -55,6 +55,26 @@ def arctan2d(y, x):
     return _np.rad2deg(_np.arctan2(y, x))
 
 
+def sci(x, n=3):
+    """Format scalars or arrays using scientific notation with ``n`` significant figures."""
+    if n < 1:
+        raise ValueError("n must be at least 1")
+
+    precision = n - 1
+
+    if _np.isscalar(x):
+        return f"{x:.{precision}e}"
+
+    values = _np.asarray(x, dtype=float)
+    formatter = {"float_kind": lambda value: f"{value:.{precision}e}"}
+    return _np.array2string(values, formatter=formatter)
+
+
+def s(x, n=3):
+    """Short alias for ``sci`` for interactive use."""
+    return sci(x, n=n)
+
+
 __all__ = list(_numpy_all) + [
     "sind",
     "cosd",
@@ -66,4 +86,6 @@ __all__ = list(_numpy_all) + [
     "arccosd",
     "arctand",
     "arctan2d",
+    "sci",
+    "s",
 ]

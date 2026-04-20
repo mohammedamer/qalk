@@ -1,6 +1,7 @@
 import numpy as np
+import pytest
 
-from qalk import arccosd, arcsind, arctan2d, cosd, sind, tand
+from qalk import arccosd, arcsind, arctan2d, cosd, s, sci, sind, tand
 
 
 def test_degree_trig_helpers():
@@ -21,3 +22,14 @@ def test_numpy_symbols_are_re_exported():
     values = array([0, 90, 180])
     np.testing.assert_allclose(values, np.array([0, 90, 180]))
     assert np.isclose(pi, np.pi)
+
+
+def test_scientific_formatter_for_scalar_and_array():
+    assert sci(1234) == "1.23e+03"
+    assert s(0.00321) == "3.21e-03"
+    assert sci(np.array([1, 20, 300])) == "[1.00e+00 2.00e+01 3.00e+02]"
+
+
+def test_scientific_formatter_precision_validation():
+    with pytest.raises(ValueError):
+        sci(1.23, n=0)
