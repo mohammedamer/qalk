@@ -34,3 +34,15 @@ uv sync --extra dev
 uv run pytest
 uv build
 ```
+
+## Release
+
+PyPI does not allow reusing the same uploaded filename, so each publish needs a new version.
+
+Use the helper script to bump the version, test, build, and publish in one flow:
+
+```bash
+./scripts/release.sh patch
+```
+
+You can also use `minor` or `major` instead of `patch`.
